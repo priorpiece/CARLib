@@ -1,5 +1,6 @@
 package com.common.response;
 
+import com.common.response.handler.CommonResponseAdvice;
 import com.common.response.handler.GlobalExceptionHandler;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
@@ -20,5 +21,10 @@ public class CommonResponseAutoConfiguration {
     @Bean
     public GlobalExceptionHandler globalExceptionHandler() {
         return new GlobalExceptionHandler();
+    }
+
+    @Bean
+    public CommonResponseAdvice commonResponseAdvice() {
+        return new CommonResponseAdvice();
     }
 }
