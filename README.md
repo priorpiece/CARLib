@@ -39,26 +39,54 @@ com.common.response
 
 ## 설치 방법
 
-### 1. Gradle 의존성 추가
+### 1. JitPack 저장소 추가
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+```
+
+또는 `build.gradle.kts`에:
+```kotlin
+repositories {
+    mavenCentral()
+    maven { url = uri("https://jitpack.io") }
+}
+```
+
+### 2. 의존성 추가
+
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("com.common:common-response-lib:1.0.0")
+    implementation("com.github.priorpiece:CARLib:1.0.0")
 }
 ```
 
 ```groovy
 // build.gradle
 dependencies {
-    implementation 'com.common:common-response-lib:1.0.0'
+    implementation 'com.github.priorpiece:CARLib:1.0.0'
 }
 ```
 
 ### Maven을 사용하는 경우
 ```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
 <dependency>
-    <groupId>com.common</groupId>
-    <artifactId>common-response-lib</artifactId>
+    <groupId>com.github.priorpiece</groupId>
+    <artifactId>CARLib</artifactId>
     <version>1.0.0</version>
 </dependency>
 ```
