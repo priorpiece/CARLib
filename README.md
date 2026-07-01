@@ -12,6 +12,7 @@ com.common.response
 │   └── NoWrapping.java                   # 래핑 제외 어노테이션
 ├── dto
 │   ├── ApiResponse.java                  # 공통 응답 DTO
+│   ├── CursorResponse.java               # 커서 기반 페이징 응답 DTO
 │   ├── FieldError.java                   # Validation 에러 DTO
 │   └── PageResponse.java                 # 페이징 응답 DTO
 ├── enums
@@ -154,6 +155,21 @@ public class YourApplication { ... }
 }
 ```
 
+### 커서 기반 페이징 응답
+```json
+{
+  "success": true,
+  "code": "0000",
+  "message": "성공",
+  "data": {
+    "content": [...],
+    "nextCursor": "123",
+    "hasNext": true
+  },
+  "timestamp": "2024-01-01T12:00:00"
+}
+```
+
 ---
 
 ## 사용 예시
@@ -242,6 +258,17 @@ public class UserController {
     public ResponseEntity<ApiResponse<PageResponse<UserDto>>> getUsers(Pageable pageable) {
         Page<UserDto> page = userService.getUsers(pageable);
         return ResponseEntityUtil.page(PageResponse.of(page));
+    }
+
+    // 커서 기반 페이징
+    @GetMapping("/cursor")
+    public ResponseEntity<ApiResponse<CursorResponse<UserDto>>> getUsersByCursor(
+            @RequestParam(required = false) Long cursor,
+            @RequestParam(defaultValue = "20") int size) {
+        // size + 1개를 조회해서 다음 페이지 존재 여부를 판단
+        List<UserDto> fetched = userService.findByCursor(cursor, size + 1);
+        CursorResponse<UserDto> response = CursorResponse.of(fetched, size, u -> String.valueOf(u.getId()));
+        return ResponseEntityUtil.cursor(response);
     }
 }
 ```

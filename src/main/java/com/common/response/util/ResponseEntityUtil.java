@@ -1,6 +1,7 @@
 package com.common.response.util;
 
 import com.common.response.dto.ApiResponse;
+import com.common.response.dto.CursorResponse;
 import com.common.response.dto.PageResponse;
 import com.common.response.enums.ErrorCode;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,7 @@ import org.springframework.http.ResponseEntity;
  * return ResponseEntityUtil.fail(ResultCode.NOT_FOUND);   // ResultCode implements ErrorCode
  * return ResponseEntityUtil.fail(UserErrorCode.USER_NOT_FOUND); // 도메인 코드도 가능
  * return ResponseEntityUtil.page(pageResponse);
+ * return ResponseEntityUtil.cursor(cursorResponse);
  * </pre>
  */
 public class ResponseEntityUtil {
@@ -67,6 +69,13 @@ public class ResponseEntityUtil {
      */
     public static <T> ResponseEntity<ApiResponse<PageResponse<T>>> page(PageResponse<T> pageResponse) {
         return ResponseEntity.ok(ApiResponse.success(pageResponse));
+    }
+
+    /**
+     * 200 OK - 커서 기반 페이징 응답
+     */
+    public static <T> ResponseEntity<ApiResponse<CursorResponse<T>>> cursor(CursorResponse<T> cursorResponse) {
+        return ResponseEntity.ok(ApiResponse.success(cursorResponse));
     }
 
     // ============================== 실패 응답 ==============================
